@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { MotionProvider } from "@/components/layout";
+import { Footer, Header, MobileActionBar, MotionProvider } from "@/components/layout";
 import { SITE_CONFIG } from "@/data/site";
 import "./globals.css";
 
@@ -43,7 +43,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
       <body className="min-h-screen bg-page font-sans text-fg antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer />
+            <MobileActionBar />
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );

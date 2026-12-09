@@ -140,11 +140,11 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Build UI primitives in `src/components/ui/`: `Button` (`primary` / `secondary` / `ghost`), `Input`, `Select`, `Textarea`, `Badge`, `Container`, `Section`, `Accordion`.
   - Configure ESLint, Prettier, `.env.example`, and verify `npm run lint`, `npm run typecheck`, and `npm run build`.
 
-- [ ] **Phase 1 — Global Layout Shell & Navigation**
-  - Build `src/data/navigation.ts` and `src/data/footer.ts` with `{{BRAND_NAME}}` metadata, nav links, 12-service mega-menu data, and footer columns.
-  - Build `Header` (scrolled state transition, Services mega-menu with keyboard/ARIA navigation, mobile drawer) in `src/components/layout/`.
-  - Build `Footer` (brand summary, service & company columns, newsletter form placeholder, copyright bar) and `MobileActionBar` (`md:hidden`).
-  - Wire layout shell into `src/app/layout.tsx`.
+- [x] **Phase 1 — Global Layout Shell & Navigation**
+  - Build `src/data/services.ts` (all 12 service slugs) and expand `src/data/site.ts` (4 regional phones, email, address, 8 socials, WhatsApp link builder, header/footer links, newsletter config).
+  - Build `Header` (skip-to-content link, scroll blur, 12-service mega-menu with keyboard/ARIA navigation, accessible full-screen mobile drawer with focus trap) in `src/components/layout/`.
+  - Build `Footer` (brand logo + blurb, 4 phones, email, address, 8 social icons, 12 Services links, 7 Company links incl. `/about#careers`, UI-only `"Growth notes, monthly"` newsletter form, legal bar) and `MobileActionBar` (`Call | WhatsApp | Get Quote`).
+  - Wire layout shell into `src/app/layout.tsx` and add placeholder pages for all primary, service, work, and legal routes so zero links 404.
 
 - [ ] **Phase 2 — Homepage Top Fold (Hero, Logos, Outcomes, Services)**
   - Build `src/data/home-top.ts` (hero copy, trust metrics, placeholder client logos, outcomes counters, 12 service disciplines).
