@@ -1,4 +1,5 @@
 export { BrandLogo, type BrandLogoProps } from "./BrandLogo";
+export { ContactForm } from "./ContactForm";
 export { Footer } from "./Footer";
 export { Header } from "./Header";
 export { MobileActionBar } from "./MobileActionBar";

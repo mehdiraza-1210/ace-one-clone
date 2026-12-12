@@ -1,27 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, CheckCircle2, Lock, Sparkles } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Lock, Sparkles } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { Button, Input, Select, Textarea } from "@/components/ui";
 import { HERO_DATA } from "@/data/home-top";
 import { SERVICES } from "@/data/services";
-
-const heroProposalSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name (at least 2 characters)."),
-  email: z.string().trim().email("Please enter a valid work email address."),
-  phone: z
-    .string()
-    .trim()
-    .min(7, "Please enter a valid phone or WhatsApp number.")
-    .regex(/^[+\d\s().-]+$/, "Use digits and standard phone symbols only."),
-  service: z.string().trim().min(1, "Please select a service."),
-  message: z.string().trim().max(1000, "Message must be under 1,000 characters.").optional(),
-});
-
-type HeroProposalValues = z.infer<typeof heroProposalSchema>;
+import { submitJsonForm } from "@/lib/form-submit";
+import { heroProposalSchema, type HeroProposalValues } from "@/lib/validations";
 
 const SERVICE_OPTIONS = SERVICES.map((service) => ({
   value: service.slug,
@@ -29,10 +16,13 @@ const SERVICE_OPTIONS = SERVICES.map((service) => ({
 }));
 
 /**
- * Glassmorphic 24-hour proposal form with React Hook Form + Zod validation (API wired in Phase 5/6).
+ * Glassmorphic 24-hour hero proposal form wired to POST /api/proposal.
  */
 export function HeroProposalForm() {
+  const honeypotId = useId();
   const [submittedData, setSubmittedData] = useState<HeroProposalValues | null>(null);
+  const [serverMessage, setServerMessage] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -47,10 +37,30 @@ export function HeroProposalForm() {
       phone: "",
       service: "",
       message: "",
+      website: "",
     },
   });
 
-  const onSubmit = (values: HeroProposalValues) => {
+  const onSubmit = async (values: HeroProposalValues) => {
+    setSubmitError(null);
+
+    const result = await submitJsonForm("/api/proposal", {
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      service: values.service,
+      message: values.message,
+      currency: "USD",
+      source: "hero",
+      website: values.website ?? "",
+    });
+
+    if (!result.ok) {
+      setSubmitError(result.error);
+      return;
+    }
+
+    setServerMessage(result.data.message ?? HERO_DATA.proposalCard.successBody);
     setSubmittedData(values);
   };
 
@@ -89,11 +99,9 @@ export function HeroProposalForm() {
           <div className="flex items-start gap-3">
             <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-emerald-300" />
             <div>
-              <h3 className="font-display text-lg font-bold text-white">
-                {HERO_DATA.proposalCard.successTitle}
-              </h3>
+              <h3 className="font-display text-lg font-bold text-white">Proposal request sent</h3>
               <p className="mt-1 text-sm leading-relaxed text-white/85">
-                {HERO_DATA.proposalCard.successBody}
+                {serverMessage ?? "Our team will follow up within 24 hours."}
               </p>
             </div>
           </div>
@@ -121,6 +129,8 @@ export function HeroProposalForm() {
             onClick={() => {
               reset();
               setSubmittedData(null);
+              setServerMessage(null);
+              setSubmitError(null);
             }}
           >
             Submit another brief
@@ -128,6 +138,18 @@ export function HeroProposalForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-3.5">
+          {/* Honeypot field for bot filtering */}
+          <div aria-hidden="true" className="sr-only">
+            <label htmlFor={honeypotId}>Website</label>
+            <input
+              id={honeypotId}
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              {...register("website")}
+            />
+          </div>
+
           <Input
             label="Full name"
             placeholder="Jordan Rivera"
@@ -181,6 +203,16 @@ export function HeroProposalForm() {
             {...register("message")}
           />
 
+          {submitError ? (
+            <p
+              role="alert"
+              className="flex items-start gap-2 rounded-md border border-rose-300/40 bg-rose-500/20 px-3 py-2.5 text-xs font-medium text-rose-100"
+            >
+              <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              <span>{submitError}</span>
+            </p>
+          ) : null}
+
           <Button
             type="submit"
             fullWidth
@@ -189,7 +221,7 @@ export function HeroProposalForm() {
             rightIcon={<ArrowRight className="size-4" />}
             className="mt-1"
           >
-            {HERO_DATA.proposalCard.submitLabel}
+            {isSubmitting ? "Sending Brief..." : HERO_DATA.proposalCard.submitLabel}
           </Button>
 
           <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-white/70">

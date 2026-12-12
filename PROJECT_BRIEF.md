@@ -34,16 +34,17 @@ We are building a marketing website for a full-service **creative, digital, and 
 
 ```text
 ├── prisma/
-│   └── schema.prisma         # PostgreSQL data models (ProposalInquiry, NewsletterSubscriber)
+│   └── schema.prisma         # PostgreSQL data models (Lead w/ LeadStatus enum, Subscriber)
 ├── src/
-│   ├── app/                  # App Router pages, layouts, metadata, API routes, globals.css
+│   ├── app/                  # App Router pages, layouts, metadata, API routes (/api/proposal, /api/newsletter), globals.css
 │   ├── components/
-│   │   ├── home/             # Homepage section modules (Phases 2–4)
-│   │   ├── layout/           # Global shell: MotionProvider, Header, Footer, MobileBar
+│   │   ├── home/             # Homepage section modules (Sections 1–14)
+│   │   ├── layout/           # Global shell: MotionProvider, Header, Footer, MobileBar, ContactForm, NewsletterForm
 │   │   └── ui/               # Reusable design-system primitives (Button, Input, Select, Textarea, Badge, Container, Section, Accordion)
-│   ├── data/                 # Typed content modules (*.ts) until DB integration
-│   └── lib/                  # Utilities & singletons (cn.ts, prisma.ts, resend.ts)
+│   ├── data/                 # Typed content modules (*.ts) until full CMS/DB integration
+│   └── lib/                  # Utilities, validations, rate-limit, Resend email & singletons (cn.ts, prisma.ts, resend.ts)
 ├── .env.example              # Documented environment variable template
+├── README.md                 # Setup, Prisma migrate steps, and form testing guide
 ├── .prettierrc               # Prettier formatting configuration
 ├── eslint.config.mjs         # ESLint flat config
 ├── next.config.ts            # Next.js configuration
@@ -160,14 +161,15 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Build `AiAgentsSection` & `AiAgentsChatDemo` (`"AI agents that work while your team sleeps"`, 4 feature bullets, simulated front-end `"Live demo"` chat with status/suggestion chips, disabled input, `"62% fewer manual tasks"` floating badge), `TechCertificationsSection` (`"Backed by industry-leading platforms"` generic-icon marquee), `FaqSection` (sticky intro + phone + 6-item `Accordion`), and `FinalCtaSection` & `FullProposalForm` (monthly scarcity badge, 3-step onboarding, testimonial quote, full validated proposal form with `+92` country code select and `PKR/AED/USD` range slider).
   - Compose all 14 sections in exact order in `src/app/page.tsx`.
 
-- [ ] **Phase 5 — Inner Pages & Dynamic Routes**
-  - Build `/services` and `/services/[slug]` (12 disciplines), `/industries`, `/work` and `/work/[slug]`, `/insights`, `/about`, `/contact`, `/get-proposal`, and `/privacy`, `/terms`, `/cookies`.
-  - Add per-route SEO metadata, OpenGraph tags, and `sitemap.ts` / `robots.ts`.
+- [x] **Phase 5 — Working Forms, Prisma Persistence & Resend Emails**
+  - Define `Lead` (with `LeadStatus`: `NEW | CONTACTED | QUALIFIED | WON | LOST`) and `Subscriber` in `prisma/schema.prisma` using Supabase pooled `DATABASE_URL` + direct `DIRECT_URL` and `src/lib/prisma.ts`.
+  - Build `src/lib/validations.ts` (shared Zod schemas for Hero, Full Proposal, Contact, Proposal API, and Newsletter), `src/lib/rate-limit.ts` (per-IP rate limiter), `src/lib/email.ts` (Resend admin notification + user auto-reply), and `src/lib/form-submit.ts`.
+  - Build `POST /api/proposal` and `POST /api/newsletter` with Zod validation, honeypot filtering, IP rate limiting, Prisma DB writes, and Resend email dispatch.
+  - Wire all 5 forms (Hero, Final CTA, `/get-proposal`, `/contact`, and Footer newsletter) with React Hook Form + Zod inline errors, loading states, and success/error states; update `.env.example` and add `README.md`.
 
-- [ ] **Phase 6 — Backend Persistence & Email Integration**
-  - Finalize Prisma schema migrations against Supabase PostgreSQL (`db:push` / `migrate`).
-  - Connect Hero quick form, Final Proposal form, Contact form, and Footer newsletter form to `react-hook-form` + `zod` validation and Server Actions / Route Handlers.
-  - Persist leads in Prisma (`ProposalInquiry`, `NewsletterSubscriber`) and send confirmation/notification emails via Resend.
+- [ ] **Phase 6 — Inner Pages & Dynamic Routes**
+  - Build `/services` and `/services/[slug]` (12 disciplines), `/industries`, `/work` and `/work/[slug]`, `/insights`, `/about`, and `/privacy`, `/terms`, `/cookies`.
+  - Add per-route SEO metadata, OpenGraph tags, and `sitemap.ts` / `robots.ts`.
 
 - [ ] **Phase 7 — Final Brand Swap, Performance & WCAG QA**
   - Audit all breakpoints (`360px`, `768px`, `1024px`, `1440px`) in light and dark modes.

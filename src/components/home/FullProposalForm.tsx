@@ -2,13 +2,14 @@
 
 import { useId, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, CheckCircle2, Lock } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Lock } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
 import { Button, Input, Select, Textarea } from "@/components/ui";
 import { BUDGET_CURRENCIES, FINAL_CTA_DATA, type BudgetCurrencyCode } from "@/data/faq";
 import { SERVICES } from "@/data/services";
 import { cn } from "@/lib/cn";
+import { submitJsonForm } from "@/lib/form-submit";
+import { fullProposalSchema, type FullProposalValues } from "@/lib/validations";
 
 const CURRENCY_CODES: readonly BudgetCurrencyCode[] = ["PKR", "AED", "USD"];
 
@@ -17,35 +18,24 @@ const SERVICE_OPTIONS = [
   FINAL_CTA_DATA.notSureServiceOption,
 ];
 
-const fullProposalSchema = z.object({
-  fullName: z.string().trim().min(2, "Please enter your full name."),
-  email: z.string().trim().email("Please enter a valid work email address."),
-  countryCode: z.string().trim().min(1, "Select code"),
-  phone: z
-    .string()
-    .trim()
-    .min(7, "Please enter a valid WhatsApp or phone number.")
-    .regex(/^[+\d\s().-]+$/, "Use digits and standard phone symbols only."),
-  location: z.string().trim().min(2, "Please enter your city and country."),
-  service: z.string().trim().min(1, "Please select a service."),
-  currency: z.enum(["PKR", "AED", "USD"]),
-  budgetAmount: z.number().min(1),
-  goals: z.string().trim().max(1500, "Goals must be under 1,500 characters.").optional(),
-});
-
-type FullProposalValues = z.infer<typeof fullProposalSchema>;
-
 function formatBudgetValue(currency: BudgetCurrencyCode, amount: number): string {
   const config = BUDGET_CURRENCIES[currency];
   return `${config.symbol}${amount.toLocaleString("en-US")}`;
 }
 
+export interface FullProposalFormProps {
+  source?: "final-cta" | "get-proposal";
+}
+
 /**
- * Full proposal lead capture form with +92 default country code and PKR/AED/USD budget slider.
+ * Full proposal lead capture form with +92 country code, PKR/AED/USD budget slider, and API persistence.
  */
-export function FullProposalForm() {
+export function FullProposalForm({ source = "final-cta" }: FullProposalFormProps) {
   const sliderId = useId();
+  const honeypotId = useId();
   const [submittedData, setSubmittedData] = useState<FullProposalValues | null>(null);
+  const [serverMessage, setServerMessage] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -66,6 +56,7 @@ export function FullProposalForm() {
       currency: "PKR",
       budgetAmount: BUDGET_CURRENCIES.PKR.defaultValue,
       goals: "",
+      website: "",
     },
   });
 
@@ -81,7 +72,29 @@ export function FullProposalForm() {
     });
   };
 
-  const onSubmit = (values: FullProposalValues) => {
+  const onSubmit = async (values: FullProposalValues) => {
+    setSubmitError(null);
+    const formattedBudget = formatBudgetValue(values.currency, values.budgetAmount);
+
+    const result = await submitJsonForm("/api/proposal", {
+      name: values.fullName,
+      email: values.email,
+      phone: `${values.countryCode} ${values.phone}`,
+      city: values.location,
+      service: values.service,
+      budget: formattedBudget,
+      currency: values.currency,
+      message: values.goals,
+      source,
+      website: values.website ?? "",
+    });
+
+    if (!result.ok) {
+      setSubmitError(result.error);
+      return;
+    }
+
+    setServerMessage(result.data.message ?? FINAL_CTA_DATA.form.successBody);
     setSubmittedData(values);
   };
 
@@ -111,11 +124,9 @@ export function FullProposalForm() {
           <div className="flex items-start gap-3">
             <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
             <div>
-              <h4 className="font-display text-lg font-bold text-fg">
-                {FINAL_CTA_DATA.form.successTitle}
-              </h4>
+              <h4 className="font-display text-lg font-bold text-fg">Proposal request received</h4>
               <p className="mt-1 text-sm leading-relaxed text-fg-secondary">
-                {FINAL_CTA_DATA.form.successBody}
+                {serverMessage ?? "Our team has received your proposal request."}
               </p>
             </div>
           </div>
@@ -153,6 +164,8 @@ export function FullProposalForm() {
             onClick={() => {
               reset();
               setSubmittedData(null);
+              setServerMessage(null);
+              setSubmitError(null);
             }}
           >
             Submit another proposal
@@ -160,6 +173,18 @@ export function FullProposalForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+          {/* Honeypot field for bot filtering */}
+          <div aria-hidden="true" className="sr-only">
+            <label htmlFor={honeypotId}>Website</label>
+            <input
+              id={honeypotId}
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              {...register("website")}
+            />
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               label="Full name"
@@ -295,6 +320,16 @@ export function FullProposalForm() {
             {...register("goals")}
           />
 
+          {submitError ? (
+            <p
+              role="alert"
+              className="flex items-start gap-2 rounded-md border border-danger/35 bg-danger/10 px-3.5 py-2.5 text-xs font-medium text-danger"
+            >
+              <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              <span>{submitError}</span>
+            </p>
+          ) : null}
+
           <Button
             type="submit"
             fullWidth
@@ -302,7 +337,7 @@ export function FullProposalForm() {
             isLoading={isSubmitting}
             rightIcon={<ArrowRight className="size-4" />}
           >
-            {FINAL_CTA_DATA.form.submitLabel}
+            {isSubmitting ? "Submitting Request..." : FINAL_CTA_DATA.form.submitLabel}
           </Button>
 
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-fg-muted">

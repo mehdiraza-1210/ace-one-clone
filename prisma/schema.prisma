@@ -8,28 +8,41 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-model ProposalInquiry {
-  id        String   @id @default(cuid())
-  fullName  String
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  WON
+  LOST
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  name      String
   email     String
-  phone     String?
-  company   String?
+  phone     String
+  city      String?
   service   String
   budget    String?
-  currency  String   @default("USD")
+  currency  String     @default("USD")
   message   String?
-  source    String   @default("website")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  source    String     @default("website")
+  status    LeadStatus @default(NEW)
+  notes     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 
   @@index([createdAt])
+  @@index([status])
   @@index([email])
 }
 
-model NewsletterSubscriber {
+model Subscriber {
   id        String   @id @default(cuid())
   email     String   @unique
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+  @@index([isActive])
 }
