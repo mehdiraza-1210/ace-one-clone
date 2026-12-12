@@ -155,9 +155,10 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Build `src/data/case-studies.ts`, `src/data/showcase.ts`, and `src/data/reviews.ts` (marked `PLACEHOLDER - replace` with Unsplash media configured in `next.config.ts`).
   - Build `CaseStudiesSection` & `CaseStudiesTabs` (9-client accessible ARIA tablist + featured dark panel + `"Want results like these?"` side CTA), `SystemsShowcaseSection` (2-row opposing image marquee with 8 cards + hover zoom), `WhyUsSection` (`"ONE CONNECTED TEAM"`, 3 check points, 4 numbered service-linked pillars), `VideoTestimonialsSection` & `VideoTestimonialsCarousel` (6 portrait `2:3` cards + focus-trapped modal video player with ESC), and `GoogleReviewsSection` (`4.9` rating bar, `"Write a Review"` CTA, auto-scrolling reviews pausing on hover).
 
-- [ ] **Phase 4 — Homepage AI Demo, Partners, FAQ & Final Proposal CTA**
-  - Build `src/data/ai-demo.ts`, `src/data/partners.ts`, and `src/data/faq.ts`.
-  - Build `AiAutomationSection` (interactive simulated prompt/chat demo), `TechStackMarquee`, `FaqSection` (using `Accordion`), and `ProposalCtaSection` (multi-step onboarding + currency switch `USD | EUR | GBP` or regional equivalents + full proposal form UI).
+- [x] **Phase 4 — Homepage AI Demo, Partners, FAQ & Final Proposal CTA**
+  - Build `src/data/ai-demo.ts`, `src/data/partners.ts`, and `src/data/faq.ts` (marked `PLACEHOLDER - replace`, generic partner icons without trademarked logos, default `+92` country code, `PKR | AED | USD` currency slider configs).
+  - Build `AiAgentsSection` & `AiAgentsChatDemo` (`"AI agents that work while your team sleeps"`, 4 feature bullets, simulated front-end `"Live demo"` chat with status/suggestion chips, disabled input, `"62% fewer manual tasks"` floating badge), `TechCertificationsSection` (`"Backed by industry-leading platforms"` generic-icon marquee), `FaqSection` (sticky intro + phone + 6-item `Accordion`), and `FinalCtaSection` & `FullProposalForm` (monthly scarcity badge, 3-step onboarding, testimonial quote, full validated proposal form with `+92` country code select and `PKR/AED/USD` range slider).
+  - Compose all 14 sections in exact order in `src/app/page.tsx`.
 
 - [ ] **Phase 5 — Inner Pages & Dynamic Routes**
   - Build `/services` and `/services/[slug]` (12 disciplines), `/industries`, `/work` and `/work/[slug]`, `/insights`, `/about`, `/contact`, `/get-proposal`, and `/privacy`, `/terms`, `/cookies`.

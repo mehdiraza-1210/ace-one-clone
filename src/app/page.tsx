@@ -1,12 +1,16 @@
 import {
+  AiAgentsSection,
   ByTheNumbersSection,
   CaseStudiesSection,
+  FaqSection,
+  FinalCtaSection,
   GoogleReviewsSection,
   HeroSection,
   LogoMarqueeSection,
   MoreRoiSection,
   ServicesBentoSection,
   SystemsShowcaseSection,
+  TechCertificationsSection,
   VideoTestimonialsSection,
   WhyUsSection,
 } from "@/components/home";
@@ -24,6 +28,10 @@ export default function HomePage() {
       <WhyUsSection />
       <VideoTestimonialsSection />
       <GoogleReviewsSection />
+      <AiAgentsSection />
+      <TechCertificationsSection />
+      <FaqSection />
+      <FinalCtaSection />
     </>
   );
 }
