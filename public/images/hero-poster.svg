@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="heroBase" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#120F2E" />
+      <stop offset="50%" stop-color="#1B1740" />
+      <stop offset="100%" stop-color="#35135C" />
+    </linearGradient>
+    <radialGradient id="magentaGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1220 210) rotate(135) scale(640 520)">
+      <stop offset="0%" stop-color="#BE1960" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#7B1FA2" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#1B1740" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 720) rotate(25) scale(560 400)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#4A1A7A" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#120F2E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="gridPattern" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#heroBase)" />
+  <rect width="1600" height="900" fill="url(#gridPattern)" />
+  <rect width="1600" height="900" fill="url(#magentaGlow)" />
+  <rect width="1600" height="900" fill="url(#cyanGlow)" />
+  <circle cx="1180" cy="240" r="240" stroke="rgba(255,92,154,0.14)" stroke-width="1.5" />
+  <circle cx="1180" cy="240" r="360" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+  <circle cx="360" cy="700" r="210" stroke="rgba(34,211,238,0.12)" stroke-width="1" />
+</svg>

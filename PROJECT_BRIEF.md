@@ -146,10 +146,10 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Build `Footer` (brand logo + blurb, 4 phones, email, address, 8 social icons, 12 Services links, 7 Company links incl. `/about#careers`, UI-only `"Growth notes, monthly"` newsletter form, legal bar) and `MobileActionBar` (`Call | WhatsApp | Get Quote`).
   - Wire layout shell into `src/app/layout.tsx` and add placeholder pages for all primary, service, work, and legal routes so zero links 404.
 
-- [ ] **Phase 2 — Homepage Top Fold (Hero, Logos, Outcomes, Services)**
-  - Build `src/data/home-top.ts` (hero copy, trust metrics, placeholder client logos, outcomes counters, 12 service disciplines).
-  - Build `HeroSection` (split layout, hero mini-proposal form UI, video modal trigger), `LogoMarquee`, `OutcomesSection`, and `ServicesBentoSection`.
-  - Respect `prefers-reduced-motion` across counters and CSS marquees.
+- [x] **Phase 2 — Homepage Top Fold (Hero, Logos, Outcomes, Services)**
+  - Build `src/data/home-top.ts` (hero copy, 5 inline service links, trust row metrics, 19 placeholder client logos, 5 outcomes counters, 6 bento service cards + 2 mini-timelines, 4 specialized ROI cards).
+  - Build `HeroSection` (lazy background video w/ SVG poster & reduced-motion fallback, React Hook Form + Zod 24-hour proposal form, `ShowreelModalTrigger`, trust row), `LogoMarqueeSection` (infinite CSS marquee pausing on hover), `ByTheNumbersSection` (`CountUpStat` via `IntersectionObserver`), `ServicesBentoSection` (6 bento cards + 2 animated `MiniTimeline` blocks), and `MoreRoiSection` (4 specialized cards + strategy call CTA) in `src/components/home/`.
+  - Add scroll-reveal fade + 24px stagger helpers (`ScrollReveal`, `StaggerContainer`, `StaggerItem`) respecting `prefers-reduced-motion`.
 
 - [ ] **Phase 3 — Homepage Social Proof & Showcases**
   - Build `src/data/case-studies.ts` and `src/data/reviews.ts`.

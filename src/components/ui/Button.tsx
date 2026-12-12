@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -94,12 +94,14 @@ interface BaseButtonProps {
 export type ButtonAsButtonProps = BaseButtonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof BaseButtonProps> & {
     href?: undefined;
+    ref?: Ref<HTMLButtonElement>;
   };
 
 export type ButtonAsLinkProps = BaseButtonProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof BaseButtonProps | "href"> & {
     href: string;
     disabled?: boolean;
+    ref?: Ref<HTMLAnchorElement>;
   };
 
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
