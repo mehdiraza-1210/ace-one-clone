@@ -1,9 +1,14 @@
 import {
   ByTheNumbersSection,
+  CaseStudiesSection,
+  GoogleReviewsSection,
   HeroSection,
   LogoMarqueeSection,
   MoreRoiSection,
   ServicesBentoSection,
+  SystemsShowcaseSection,
+  VideoTestimonialsSection,
+  WhyUsSection,
 } from "@/components/home";
 
 export default function HomePage() {
@@ -14,6 +19,11 @@ export default function HomePage() {
       <ByTheNumbersSection />
       <ServicesBentoSection />
       <MoreRoiSection />
+      <CaseStudiesSection />
+      <SystemsShowcaseSection />
+      <WhyUsSection />
+      <VideoTestimonialsSection />
+      <GoogleReviewsSection />
     </>
   );
 }

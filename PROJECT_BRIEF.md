@@ -151,9 +151,9 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Build `HeroSection` (lazy background video w/ SVG poster & reduced-motion fallback, React Hook Form + Zod 24-hour proposal form, `ShowreelModalTrigger`, trust row), `LogoMarqueeSection` (infinite CSS marquee pausing on hover), `ByTheNumbersSection` (`CountUpStat` via `IntersectionObserver`), `ServicesBentoSection` (6 bento cards + 2 animated `MiniTimeline` blocks), and `MoreRoiSection` (4 specialized cards + strategy call CTA) in `src/components/home/`.
   - Add scroll-reveal fade + 24px stagger helpers (`ScrollReveal`, `StaggerContainer`, `StaggerItem`) respecting `prefers-reduced-motion`.
 
-- [ ] **Phase 3 — Homepage Social Proof & Showcases**
-  - Build `src/data/case-studies.ts` and `src/data/reviews.ts`.
-  - Build `CaseStudiesSection` (accessible ARIA tabs + featured dark panel), `SystemsShowcaseMarquee`, `PillarsSection` (2x2 numbered cards), `VideoReviewsSection` (modal preview), and `ClientReviewsSection`.
+- [x] **Phase 3 — Homepage Social Proof & Showcases**
+  - Build `src/data/case-studies.ts`, `src/data/showcase.ts`, and `src/data/reviews.ts` (marked `PLACEHOLDER - replace` with Unsplash media configured in `next.config.ts`).
+  - Build `CaseStudiesSection` & `CaseStudiesTabs` (9-client accessible ARIA tablist + featured dark panel + `"Want results like these?"` side CTA), `SystemsShowcaseSection` (2-row opposing image marquee with 8 cards + hover zoom), `WhyUsSection` (`"ONE CONNECTED TEAM"`, 3 check points, 4 numbered service-linked pillars), `VideoTestimonialsSection` & `VideoTestimonialsCarousel` (6 portrait `2:3` cards + focus-trapped modal video player with ESC), and `GoogleReviewsSection` (`4.9` rating bar, `"Write a Review"` CTA, auto-scrolling reviews pausing on hover).
 
 - [ ] **Phase 4 — Homepage AI Demo, Partners, FAQ & Final Proposal CTA**
   - Build `src/data/ai-demo.ts`, `src/data/partners.ts`, and `src/data/faq.ts`.

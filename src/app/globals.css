@@ -284,6 +284,15 @@
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .marquee-container {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
@@ -297,6 +306,19 @@
   will-change: transform;
 }
 
+.marquee-track-reverse {
+  animation-name: marquee-scroll-reverse;
+}
+
+.marquee-medium {
+  animation-duration: 42s;
+}
+
+.marquee-slow {
+  animation-duration: 52s;
+}
+
+.marquee-paused,
 .marquee-container:hover .marquee-track,
 .marquee-container:focus-within .marquee-track {
   animation-play-state: paused;
