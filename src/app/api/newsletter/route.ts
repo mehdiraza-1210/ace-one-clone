@@ -74,7 +74,10 @@ export async function POST(request: Request) {
       const dispatch = await sendNewsletterEmails(subscriber.email);
       emailSent = dispatch.sent;
     } catch (emailError) {
-      console.error("[Newsletter API] Resend dispatch error:", emailError);
+      console.error(
+        "[Newsletter API] Resend dispatch error:",
+        emailError instanceof Error ? emailError.name : "UnknownError"
+      );
     }
 
     return NextResponse.json(
@@ -87,7 +90,10 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (dbError) {
-    console.error("[Newsletter API] Database write failed:", dbError);
+    console.error(
+      "[Newsletter API] Database write failed:",
+      dbError instanceof Error ? dbError.name : "UnknownError"
+    );
     return NextResponse.json(
       {
         ok: false,

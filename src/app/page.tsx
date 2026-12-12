@@ -15,6 +15,8 @@ import {
   WhyUsSection,
 } from "@/components/home";
 
+export const revalidate = 86400;
+
 export default function HomePage() {
   return (
     <>

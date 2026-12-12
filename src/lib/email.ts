@@ -99,7 +99,10 @@ export async function sendProposalEmails(lead: Lead): Promise<EmailDispatchResul
   const anySucceeded = results.some((result) => result.status === "fulfilled");
   for (const result of results) {
     if (result.status === "rejected") {
-      console.error("[Resend] Proposal email dispatch failed:", result.reason);
+      console.error(
+        "[Resend] Proposal email dispatch failed:",
+        result.reason instanceof Error ? result.reason.name : "UnknownError"
+      );
     }
   }
 
@@ -148,7 +151,10 @@ export async function sendNewsletterEmails(email: string): Promise<EmailDispatch
   const anySucceeded = results.some((result) => result.status === "fulfilled");
   for (const result of results) {
     if (result.status === "rejected") {
-      console.error("[Resend] Newsletter email dispatch failed:", result.reason);
+      console.error(
+        "[Resend] Newsletter email dispatch failed:",
+        result.reason instanceof Error ? result.reason.name : "UnknownError"
+      );
     }
   }
 

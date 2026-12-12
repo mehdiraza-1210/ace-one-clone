@@ -6,6 +6,8 @@ import { Badge, Container, Section } from "@/components/ui";
 import { FINAL_CTA_DATA } from "@/data/faq";
 import { getWhatsAppUrl, SITE_CONFIG } from "@/data/site";
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "Get a Free Proposal",
   description: `Request a scoped proposal and timeline from ${SITE_CONFIG.brandName}.`,

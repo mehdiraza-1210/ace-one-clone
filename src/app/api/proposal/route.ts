@@ -81,7 +81,10 @@ export async function POST(request: Request) {
       const dispatch = await sendProposalEmails(lead);
       emailSent = dispatch.sent;
     } catch (emailError) {
-      console.error("[Proposal API] Resend dispatch error:", emailError);
+      console.error(
+        "[Proposal API] Resend dispatch error:",
+        emailError instanceof Error ? emailError.name : "UnknownError"
+      );
     }
 
     return NextResponse.json(
@@ -94,7 +97,10 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (dbError) {
-    console.error("[Proposal API] Database write failed:", dbError);
+    console.error(
+      "[Proposal API] Database write failed:",
+      dbError instanceof Error ? dbError.name : "UnknownError"
+    );
     return NextResponse.json(
       {
         ok: false,

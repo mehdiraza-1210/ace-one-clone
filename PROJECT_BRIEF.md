@@ -58,7 +58,7 @@ We are building a marketing website for a full-service **creative, digital, and 
 ## 4. Engineering & UX Rules
 
 1. **Server Components by default:** Every page and component is a React Server Component unless interactivity, hooks, or browser APIs strictly require `"use client"`. Push `"use client"` leaves as far down the component tree as possible.
-2. **Data from `src/data/*.ts`:** All copy, navigation items, services, case studies, metrics, testimonials, and FAQs live in strongly typed `src/data/*.ts` modules during UI phases. Database persistence is wired in Phase 6.
+2. **Data from `src/data/*.ts`:** All copy, navigation items, services, case studies, metrics, testimonials, and FAQs live in strongly typed `src/data/*.ts` modules during UI phases. Form/lead database persistence (`Lead`, `Subscriber`) is wired in Phase 5.
 3. **Respect `prefers-reduced-motion`:**
    - Wrap the application in `<MotionConfig reducedMotion="user">`.
    - Use `useReducedMotion()` inside animated components (e.g., `Accordion`, marquees, scroll reveals).
@@ -161,11 +161,11 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Build `AiAgentsSection` & `AiAgentsChatDemo` (`"AI agents that work while your team sleeps"`, 4 feature bullets, simulated front-end `"Live demo"` chat with status/suggestion chips, disabled input, `"62% fewer manual tasks"` floating badge), `TechCertificationsSection` (`"Backed by industry-leading platforms"` generic-icon marquee), `FaqSection` (sticky intro + phone + 6-item `Accordion`), and `FinalCtaSection` & `FullProposalForm` (monthly scarcity badge, 3-step onboarding, testimonial quote, full validated proposal form with `+92` country code select and `PKR/AED/USD` range slider).
   - Compose all 14 sections in exact order in `src/app/page.tsx`.
 
-- [x] **Phase 5 — Working Forms, Prisma Persistence & Resend Emails**
+- [x] **Phase 5 — Working Forms, Prisma Persistence & Resend Emails (incl. Phase 5b fix-ups)**
   - Define `Lead` (with `LeadStatus`: `NEW | CONTACTED | QUALIFIED | WON | LOST`) and `Subscriber` in `prisma/schema.prisma` using Supabase pooled `DATABASE_URL` + direct `DIRECT_URL` and `src/lib/prisma.ts`.
   - Build `src/lib/validations.ts` (shared Zod schemas for Hero, Full Proposal, Contact, Proposal API, and Newsletter), `src/lib/rate-limit.ts` (per-IP rate limiter), `src/lib/email.ts` (Resend admin notification + user auto-reply), and `src/lib/form-submit.ts`.
-  - Build `POST /api/proposal` and `POST /api/newsletter` with Zod validation, honeypot filtering, IP rate limiting, Prisma DB writes, and Resend email dispatch.
-  - Wire all 5 forms (Hero, Final CTA, `/get-proposal`, `/contact`, and Footer newsletter) with React Hook Form + Zod inline errors, loading states, and success/error states; update `.env.example` and add `README.md`.
+  - Build `POST /api/proposal` and `POST /api/newsletter` with Zod validation, honeypot filtering, IP rate limiting, Prisma DB writes, safe error-name-only logging, and Resend email dispatch.
+  - Wire all 5 forms (Hero, Final CTA, `/get-proposal`, `/contact`, and Footer newsletter) with React Hook Form + Zod inline errors, loading states, and success/error states; enable `export const revalidate = 86400` on `/` and `/get-proposal` for fresh scarcity-month rendering; update `.env.example` and add `README.md`.
 
 - [ ] **Phase 6 — Inner Pages & Dynamic Routes**
   - Build `/services` and `/services/[slug]` (12 disciplines), `/industries`, `/work` and `/work/[slug]`, `/insights`, `/about`, and `/privacy`, `/terms`, `/cookies`.
@@ -175,3 +175,6 @@ We are building a marketing website for a full-service **creative, digital, and 
   - Audit all breakpoints (`360px`, `768px`, `1024px`, `1440px`) in light and dark modes.
   - Run keyboard navigation, screen reader / ARIA, reduced-motion, and Lighthouse/Web Vitals audits.
   - Replace `{{BRAND_NAME}}` placeholder and finalize production deployment checklist.
+
+- [ ] **Phase 8-12 (admin panel): NOT STARTED**
+  - Admin phases will be customized from screenshots of the original admin panel. Do not start them.
